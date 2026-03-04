@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CopyCash Pro</title>
+  <meta name="description" content="Login to your CopyCash Pro account and continue earning money.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-animation"></div>
+  <div class="particles" id="particles"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">💰</div>
+      <span>CopyCash Pro</span>
+    </a>
+    <div class="nav-links">
+      <a href="register.html" class="nav-link">Don't have an account?</a>
+      <a href="register.html" class="btn btn-secondary">Register</a>
+    </div>
+  </nav>
+
+  <!-- Login Form -->
+  <div class="form-container">
+    <div class="form-card animate-fadeInUp">
+      <div class="form-header">
+        <h2>Welcome Back</h2>
+        <p>Login to continue earning</p>
+      </div>
+      
+      <div id="login-message"></div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            class="form-input" 
+            placeholder="Enter your email"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-input" 
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+        
+        <button type="submit" class="btn btn-primary form-btn">
+          <span>Login</span>
+          <span>→</span>
+        </button>
+      </form>
+      
+      <div class="form-footer">
+        <p>Don't have an account? <a href="register.html">Register here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

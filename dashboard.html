@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CopyCash Pro</title>
+  <meta name="description" content="Your CopyCash Pro dashboard. Earn points, manage referrals, and track your progress.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-animation"></div>
+  <div class="particles" id="particles"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">💰</div>
+      <span>CopyCash Pro</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-link" style="color: var(--primary);">Dashboard</span>
+      <button onclick="logoutUser()" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Dashboard -->
+  <div class="dashboard">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1>Welcome back, <span id="welcome-username">User</span>! 👋</h1>
+      <p style="color: var(--text-secondary); margin-top: 0.5rem;">Keep earning and growing your balance!</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <h3>Current Balance</h3>
+          <div class="stat-value" id="stat-balance">0</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+          <h3>Referrals</h3>
+          <div class="stat-value" id="stat-referrals">0</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-info">
+          <h3>Points Per Copy</h3>
+          <div class="stat-value">+2</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">🎁</div>
+        <div class="stat-info">
+          <h3>Referral Bonus</h3>
+          <div class="stat-value">+20</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Copy & Paste Game -->
+      <div class="dashboard-card">
+        <h3>
+          <span>📋</span>
+          <span>Copy & Paste Earning</span>
+        </h3>
+        
+        <div class="game-area">
+          <div class="word-display" id="word-display">LOADING...</div>
+          
+          <div class="timer-bar">
+            <div class="timer-progress" id="timer-progress" style="width: 100%;"></div>
+          </div>
+          
+          <input 
+            type="text" 
+            id="game-input" 
+            class="game-input" 
+            placeholder="Type exactly what you see above..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+          
+          <div id="game-result" class="game-result"></div>
+          
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 1rem;">
+            💡 Type the text exactly as shown above and press Enter
+          </p>
+        </div>
+      </div>
+
+      <!-- Referral System -->
+      <div class="dashboard-card">
+        <h3>
+          <span>🎁</span>
+          <span>Your Referral Link</span>
+        </h3>
+        
+        <div class="referral-link-box">
+          <input 
+            type="text" 
+            id="referral-link" 
+            class="referral-input" 
+            readonly
+            value="Loading..."
+          >
+          <button class="btn btn-primary" id="copy-referral-btn" onclick="copyReferralLink()">
+            <span>Copy</span>
+          </button>
+        </div>
+        
+        <div class="referral-stats">
+          <div class="referral-stat">
+            <div class="referral-stat-value" id="stat-referrals-2">0</div>
+            <div class="referral-stat-label">Total Referrals</div>
+          </div>
+          <div class="referral-stat">
+            <div class="referral-stat-value">+20</div>
+            <div class="referral-stat-label">Points Per Referral</div>
+          </div>
+        </div>
+        
+        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 1rem;">
+          💡 Share your link with friends and earn bonus points!
+        </p>
+      </div>
+
+      <!-- Special Tasks -->
+      <div class="dashboard-card">
+        <h3>
+          <span>🚀</span>
+          <span>Special Tasks</span>
+        </h3>
+        
+        <div id="task-message"></div>
+        
+        <div class="task-list" id="task-list">
+          <!-- Tasks will be loaded by JavaScript -->
+        </div>
+        
+        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 1rem;">
+          💡 Click to open link, then click again to confirm and earn!
+        </p>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="dashboard-card">
+        <h3>
+          <span>🏆</span>
+          <span>Top Earners</span>
+        </h3>
+        
+        <div class="leaderboard-list" id="leaderboard-list">
+          <!-- Leaderboard will be loaded by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Withdraw Section -->
+    <div class="withdraw-section">
+      <div class="withdraw-card">
+        <div class="withdraw-info">
+          <p>Ready to cash out your earnings?</p>
+          <div class="withdraw-minimum">
+            Minimum withdrawal: <span>1,000 points</span>
+          </div>
+        </div>
+        <button class="btn btn-accent btn-glow" onclick="handleWithdraw()" style="padding: 1rem 3rem;">
+          <span>💸 Withdraw Earnings</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Bonus Modal -->
+  <div class="overlay" id="overlay"></div>
+  <div class="daily-bonus" id="daily-bonus">
+    <div class="daily-bonus-icon">🎉</div>
+    <h3>Daily Login Bonus!</h3>
+    <p>+5 points added to your balance!</p>
+  </div>
+
+  <!-- Logout Button (Fixed) -->
+  <button onclick="logoutUser()" class="logout-btn">
+    <span>Logout</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
